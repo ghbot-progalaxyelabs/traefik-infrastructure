@@ -1,0 +1,13 @@
+# SSL certificates (sensitive!)
+acme.json
+acme-dns.json
+
+# Docker
+.env
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

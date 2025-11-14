@@ -1,0 +1,35 @@
+api:
+  dashboard: true
+  insecure: true
+
+entryPoints:
+  http:
+    address: ":80"
+  https:
+    address: ":443"
+
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: traefik-public
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: admin@webmeteor.in
+      storage: /acme.json
+      httpChallenge:
+        entryPoint: http
+
+  letsencrypt-dns:
+    acme:
+      email: admin@webmeteor.in
+      storage: /acme-dns.json
+      dnsChallenge:
+        provider: manual
+
+log:
+  level: INFO
+
+accessLog: {}
